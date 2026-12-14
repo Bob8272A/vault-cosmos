@@ -1,0 +1,169 @@
+/* Cosmos plugin */
+.workspace-leaf-content[data-type="cosmos-home"] .view-content,
+.workspace-leaf-content[data-type="cosmos-universe"] .view-content { padding: 0; overflow: hidden; position: relative; }
+.cosmos-root { background: #04050b; color: #dfe2f5; outline: none; height: 100%; position: relative;
+  --c-line: rgba(255,255,255,.09); --c-glass: rgba(255,255,255,.035); --c-dim: #8a90ad; --c-mono: ui-monospace, "JetBrains Mono", "Cascadia Mono", Consolas, monospace; }
+.cosmos-root button { all: unset; box-sizing: border-box; cursor: pointer; }
+.cosmos-root kbd { font-family: var(--c-mono); font-size: 10px; padding: 1px 6px; border-radius: 5px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.06); color: #c9cdea; }
+.cosmos-root svg { width: 100%; height: 100%; display: block; }
+
+/* ---------- universe ---------- */
+.cosmos-stage { position: absolute; inset: 0; }
+.cosmos-stage canvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+.cosmos-hud { position: absolute; inset: 0; pointer-events: none; transition: opacity .35s ease; }
+.cosmos-hud > * { pointer-events: auto; }
+.cosmos-uni.is-clean .cosmos-hud { opacity: 0; pointer-events: none; }
+.cosmos-uni.is-clean .cosmos-hud > * { pointer-events: none; }
+.cosmos-topleft { position: absolute; top: 16px; left: 18px; display: flex; align-items: center; gap: 12px; }
+.cosmos-title { font-family: var(--c-mono); font-size: 11px; letter-spacing: .32em; color: #aab0d6; }
+.cosmos-topright { position: absolute; top: 14px; right: 18px; display: flex; align-items: center; gap: 8px; }
+.cosmos-root .cosmos-iconbtn { width: 30px; height: 30px; padding: 7px; border-radius: 50%; color: #c9cdea; border: 1px solid var(--c-line); background: rgba(10,12,24,.55); backdrop-filter: blur(8px); }
+.cosmos-root .cosmos-iconbtn:hover, .cosmos-root .cosmos-pill:hover { background: rgba(255,255,255,.12); color: #fff; }
+.cosmos-root .cosmos-pill { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 13px; border-radius: 999px; font-size: 12px; color: #dfe2f5; border: 1px solid var(--c-line); background: rgba(10,12,24,.55); backdrop-filter: blur(8px); }
+.cosmos-root .cosmos-pill svg { width: 15px; height: 15px; }
+.cosmos-root .cosmos-rec i { width: 8px; height: 8px; border-radius: 50%; background: #ff4d6d; box-shadow: 0 0 8px #ff4d6d; }
+.cosmos-root .cosmos-rec.is-on { background: rgba(255,77,109,.22); border-color: rgba(255,77,109,.6); }
+.cosmos-root .cosmos-rec.is-on i { animation: cosmos-blink 1s infinite; }
+@keyframes cosmos-blink { 50% { opacity: .2; } }
+.cosmos-hints { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); white-space: nowrap; font-size: 11px; color: var(--c-dim); }
+.cosmos-count { position: absolute; right: 18px; bottom: 34px; text-align: right; font-family: var(--c-mono); font-size: 10px; line-height: 1.6; color: var(--c-dim); }
+.cosmos-count b { color: #dfe2f5; font-weight: 600; }
+.cosmos-timeline { position: absolute; left: 50%; bottom: 52px; transform: translate(-50%, 14px); opacity: 0; pointer-events: none !important; display: flex; align-items: center; gap: 14px; width: min(560px, 76%); padding: 9px 16px 9px 10px; border-radius: 999px; border: 1px solid var(--c-line); background: rgba(12,14,28,.72); backdrop-filter: blur(14px); transition: all .4s ease; }
+.cosmos-timeline.is-on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto !important; }
+.cosmos-root .cosmos-play { width: 26px; height: 26px; padding: 7px; border-radius: 50%; background: #fff; color: #0a0c18; flex: none; }
+.cosmos-tl-label { font-family: "Sitka Display", "Iowan Old Style", "Palatino Linotype", Georgia, serif; font-size: 17px; color: #fff; min-width: 84px; }
+.cosmos-tl-track { flex: 1; height: 3px; border-radius: 3px; background: rgba(255,255,255,.14); cursor: pointer; position: relative; }
+.cosmos-tl-track::before { content: ""; position: absolute; inset: -9px 0; }
+.cosmos-tl-fill { height: 100%; width: 0; border-radius: 3px; background: linear-gradient(90deg, #8b5cf6, #22d3ee); box-shadow: 0 0 10px rgba(34,211,238,.7); }
+.cosmos-tl-count { font-family: var(--c-mono); font-size: 10px; color: var(--c-dim); min-width: 58px; text-align: right; }
+.cosmos-root .cosmos-tl-x { font-size: 17px; color: var(--c-dim); padding: 0 2px; }
+.cosmos-root .cosmos-tl-x:hover { color: #fff; }
+.cosmos-search { position: absolute; top: 64px; left: 50%; transform: translateX(-50%); width: min(440px, 80%); display: none; border-radius: 16px; border: 1px solid var(--c-line); background: rgba(12,14,28,.82); backdrop-filter: blur(16px); overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+.cosmos-search.is-on { display: block; }
+.cosmos-root .cosmos-search input { all: unset; box-sizing: border-box; width: 100%; padding: 13px 18px; font-size: 14px; color: #fff; }
+.cosmos-search-item, .cosmos-item { display: flex; align-items: center; gap: 10px; padding: 8px 18px; font-size: 13px; cursor: pointer; }
+.cosmos-search-item:hover { background: rgba(255,255,255,.07); }
+.cosmos-search-item i, .cosmos-item i, .cosmos-chip i { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+.cosmos-search-item em, .cosmos-item em, .cosmos-chip em { margin-left: auto; font-style: normal; font-family: var(--c-mono); font-size: 10px; color: var(--c-dim); }
+
+/* ---------- home ---------- */
+.cosmos-home { overflow-y: auto; }
+.cosmos-sky { position: absolute; top: 0; left: 0; right: 0; height: 520px; pointer-events: none; -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
+.cosmos-sky canvas { width: 100%; height: 100%; display: block; }
+.cosmos-page { position: relative; max-width: 1020px; margin: 0 auto; padding: 64px 44px 40px; }
+.cosmos-head { margin-bottom: 30px; }
+.cosmos-date { font-family: var(--c-mono); font-size: 10.5px; letter-spacing: .08em; color: #b7bcdc; margin-bottom: 6px; }
+.cosmos-root h1.cosmos-greet { font-family: "Instrument Serif", "Sitka Display", "Sitka Heading", "Iowan Old Style", "Palatino Linotype", Georgia, serif; font-weight: 400; font-size: 58px; line-height: 1.05; letter-spacing: -.01em; color: #fff; margin: 0 0 12px; transform: scaleX(.9); transform-origin: left; text-shadow: 0 2px 30px rgba(0,0,0,.8); background: none; -webkit-text-fill-color: #fff; }
+.cosmos-sub { font-size: 12.5px; color: #b7bcdc; margin-bottom: 20px; }
+.cosmos-sub b, .cosmos-meta b { color: #fff; }
+.cosmos-capture { display: flex; align-items: center; gap: 10px; max-width: 470px; padding: 0 14px; height: 42px; border-radius: 13px; border: 1px solid var(--c-line); background: rgba(10,12,24,.6); backdrop-filter: blur(12px); }
+.cosmos-capture:focus-within { border-color: rgba(139,92,246,.7); box-shadow: 0 0 24px rgba(139,92,246,.25); }
+.cosmos-root .cosmos-capture input { all: unset; flex: 1; font-size: 13px; color: #fff; }
+.cosmos-capture input::placeholder, .cosmos-search input::placeholder { color: #7f85a3; }
+.cosmos-ico { width: 17px; height: 17px; color: #c4b5fd; flex: none; display: inline-block; }
+.cosmos-root .cosmos-card { display: block; border-radius: 16px; border: 1px solid var(--c-line); background: linear-gradient(160deg, rgba(255,255,255,.055), rgba(255,255,255,.02)); backdrop-filter: blur(14px); padding: 16px 18px; min-width: 0; }
+.cosmos-nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 12px; }
+.cosmos-root button.cosmos-navcard { display: flex; flex-direction: column; gap: 3px; transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
+.cosmos-root button.cosmos-navcard:hover { transform: translateY(-2px); border-color: rgba(139,92,246,.55); box-shadow: 0 8px 30px rgba(139,92,246,.18); }
+.cosmos-navcard .cosmos-ico { margin-bottom: 8px; }
+.cosmos-navcard b { font-size: 13.5px; font-weight: 600; color: #fff; }
+.cosmos-navcard small, .cosmos-statgrid small { font-family: var(--c-mono); font-size: 10px; color: var(--c-dim); }
+.cosmos-row { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 12px; margin-bottom: 12px; }
+.cosmos-row2 { grid-template-columns: 1fr; }
+.cosmos-row2 .cosmos-statgrid { grid-template-columns: repeat(4, 1fr); }
+.cosmos-label { font-family: var(--c-mono); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--c-dim); margin-bottom: 10px; }
+.cosmos-quote { font-family: "Sitka Display", "Iowan Old Style", "Palatino Linotype", Georgia, serif; font-style: italic; font-size: 19px; line-height: 1.35; color: #eef0ff; margin: 4px 0 16px; }
+.cosmos-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.cosmos-root button.cosmos-btn { padding: 6px 13px; border-radius: 999px; font-size: 12px; color: #e9eaf6; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.06); }
+.cosmos-root button.cosmos-btn:hover { background: rgba(139,92,246,.3); border-color: rgba(139,92,246,.7); }
+.cosmos-item { padding: 5px 6px; margin: 0 -6px; border-radius: 8px; }
+.cosmos-item:hover { background: rgba(255,255,255,.07); }
+.cosmos-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cosmos-item em { white-space: nowrap; padding-left: 8px; }
+.cosmos-empty { font-size: 12px; color: var(--c-dim); margin: 0; }
+.cosmos-cardhead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.cosmos-meta { font-size: 11px; color: var(--c-dim); }
+.cosmos-heat { overflow: hidden; }
+.cosmos-heat-months { display: grid; grid-template-columns: repeat(53, 1fr); font-family: var(--c-mono); font-size: 9px; color: var(--c-dim); margin-bottom: 5px; }
+.cosmos-heat-months span { white-space: nowrap; overflow: visible; width: 0; }
+.cosmos-heat-grid { display: grid; grid-template-columns: repeat(53, 1fr); gap: 3px; }
+.cosmos-heat-col { display: grid; grid-template-rows: repeat(7, 1fr); gap: 3px; }
+.cosmos-heat-col i { aspect-ratio: 1; border-radius: 2.5px; background: rgba(255,255,255,.055); }
+.cosmos-heat-col i[data-l="x"] { background: transparent; }
+.cosmos-heat-col i[data-l="1"] { background: rgba(139,92,246,.4); }
+.cosmos-heat-col i[data-l="2"] { background: rgba(139,92,246,.7); }
+.cosmos-heat-col i[data-l="3"] { background: #a78bfa; box-shadow: 0 0 6px rgba(167,139,250,.8); }
+.cosmos-heat-col i[data-l="4"] { background: #67e8f9; box-shadow: 0 0 8px rgba(103,232,249,.9); }
+.cosmos-heat-col i.is-today { outline: 1px solid rgba(255,255,255,.7); outline-offset: 1px; }
+.cosmos-statgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 10px; }
+.cosmos-statgrid b { display: block; font-family: "Sitka Display", "Iowan Old Style", "Palatino Linotype", Georgia, serif; font-weight: 400; font-size: 26px; line-height: 1.15; color: #fff; }
+.cosmos-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.cosmos-root button.cosmos-chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; font-size: 12px; color: #e9eaf6; border: 1px solid var(--c-line); background: rgba(255,255,255,.04); }
+.cosmos-root button.cosmos-chip:hover { background: rgba(255,255,255,.1); }
+.cosmos-chip em { margin-left: 2px; }
+.cosmos-foot { margin-top: 22px; text-align: center; font-size: 11px; color: var(--c-dim); }
+@media (max-width: 760px) { .cosmos-nav { grid-template-columns: repeat(2, 1fr); } .cosmos-row, .cosmos-row2 { grid-template-columns: 1fr; } .cosmos-root h1.cosmos-greet { font-size: 42px; } }
+
+.cosmos-date { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.cosmos-weather { display: inline-flex; align-items: center; gap: 7px; padding: 3px 11px 3px 8px; border-radius: 999px; border: 1px solid var(--c-line); background: rgba(10,12,24,.55); backdrop-filter: blur(10px); letter-spacing: 0; }
+.cosmos-weather:empty { display: none; }
+.cosmos-weather i { font-style: normal; font-size: 13px; }
+.cosmos-weather b { color: #fff; font-size: 12px; }
+.cosmos-weather span { color: #dfe2f5; font-family: var(--font-interface, sans-serif); font-size: 11.5px; }
+.cosmos-weather em { font-style: normal; color: var(--c-dim); font-size: 10px; white-space: pre; }
+
+.cosmos-root button.cosmos-mail { display: inline-flex; align-items: center; gap: 7px; padding: 3px 11px 3px 8px; border-radius: 999px; border: 1px solid rgba(139,92,246,.4); background: rgba(139,92,246,.14); backdrop-filter: blur(10px); letter-spacing: 0; transition: background .15s ease, box-shadow .15s ease; }
+.cosmos-root button.cosmos-mail:hover { background: rgba(139,92,246,.32); box-shadow: 0 0 18px rgba(139,92,246,.35); }
+.cosmos-mail:empty { display: none; }
+.cosmos-mail i { width: 14px; height: 14px; display: inline-block; color: #c4b5fd; }
+.cosmos-mail b { color: #fff; font-size: 12px; }
+.cosmos-mail span { color: #dfe2f5; font-family: var(--font-interface, sans-serif); font-size: 11.5px; }
+.cosmos-mail em { font-style: normal; color: var(--c-dim); font-size: 10px; white-space: pre; }
+
+.cosmos-slot:empty { display: none; }
+.cosmos-slot { margin-bottom: 12px; }
+.cosmos-card.cosmos-urgent { border-color: rgba(245,158,11,.5); background: linear-gradient(160deg, rgba(245,158,11,.14), rgba(255,255,255,.02)); box-shadow: 0 0 30px rgba(245,158,11,.14); }
+.cosmos-urgent .cosmos-label { color: #fbbf24; }
+.cosmos-urgent-item { align-items: flex-start; padding: 7px 6px; }
+.cosmos-urgent-item i { margin-top: 6px; background: #f59e0b; box-shadow: 0 0 8px #f59e0b; }
+.cosmos-urgent-text { display: flex; flex-direction: column; min-width: 0; }
+.cosmos-urgent-text span { font-size: 13px; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cosmos-urgent-text small { font-size: 11px; color: var(--c-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.cosmos-card.cosmos-markets { padding-bottom: 8px; }
+.cosmos-mk-sum { margin: 2px 0 12px; font-size: 14px; color: #e6e7f2; line-height: 1.4; }
+.cosmos-mk-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+.cosmos-mk-tile { background: rgba(255,255,255,.04); border-radius: 10px; padding: 9px 12px; display: flex; flex-direction: column; gap: 1px; }
+.cosmos-mk-tile small { font-size: 11px; color: var(--c-dim); }
+.cosmos-mk-tile b { font-size: 17px; color: #fff; font-weight: 500; }
+.cosmos-mk-tile span { font-size: 13px; }
+.cosmos-mk-tile em { font-style: normal; font-size: 10.5px; color: var(--c-dim); }
+.cosmos-markets .up { color: #4ade80; }
+.cosmos-markets .down { color: #f87171; }
+.cosmos-mk-sub { margin: 4px 0 4px; }
+.cosmos-mk-row { display: flex; align-items: center; gap: 12px; padding: 7px 2px; border-top: 1px solid rgba(255,255,255,.06); }
+.cosmos-mk-row b { width: 48px; font-size: 13px; color: #fff; font-weight: 500; }
+.cosmos-mk-row span { flex: 1; min-width: 0; font-size: 12px; color: #b6b9d6; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cosmos-mk-row em { font-style: normal; font-size: 12.5px; font-weight: 500; padding: 2px 9px; border-radius: 6px; background: rgba(255,255,255,.06); }
+.cosmos-mk-row em.up { background: rgba(74,222,128,.12); }
+.cosmos-mk-row em.down { background: rgba(248,113,113,.12); }
+
+.workspace-leaf-content[data-type="cosmos-home"] .view-content.cosmos-home { overflow-y: auto; overflow-x: hidden; }
+
+.cosmos-todo-item { display: flex; align-items: flex-start; gap: 10px; padding: 6px 4px; border-radius: 8px; cursor: pointer; }
+.cosmos-todo-item:hover { background: rgba(255,255,255,.05); }
+.cosmos-ck { width: 15px; height: 15px; flex: none; margin-top: 2px; border-radius: 50%; border: 1.5px solid rgba(196,181,253,.7); position: relative; box-sizing: border-box; }
+.cosmos-todo-item.is-done .cosmos-ck { background: #8b5cf6; border-color: #8b5cf6; }
+.cosmos-todo-item.is-done .cosmos-ck::after { content: ""; position: absolute; left: 3.5px; top: 1px; width: 3px; height: 6px; border: solid #fff; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.cosmos-todo-text { flex: 1; min-width: 0; font-size: 13px; line-height: 1.35; color: #fff; overflow-wrap: anywhere; }
+.cosmos-todo-item.is-done .cosmos-todo-text { color: var(--c-dim); text-decoration: line-through; }
+.cosmos-todo-due { flex: none; font-style: normal; font-size: 10.5px; padding: 1px 7px; border-radius: 6px; background: rgba(255,255,255,.07); color: #b6b9d6; }
+.cosmos-todo-due.soon { background: rgba(245,158,11,.16); color: #fbbf24; }
+.cosmos-todo-due.overdue { background: rgba(248,113,113,.16); color: #f87171; }
+.cosmos-todo-x { flex: none; width: 14px; text-align: center; font-size: 15px; line-height: 1.1; color: var(--c-dim); opacity: 0; }
+.cosmos-todo-item:hover .cosmos-todo-x { opacity: 1; }
+.cosmos-todo-x:hover { color: #f87171; }
+.cosmos-todo-sub { margin: 8px 4px 2px; font-family: var(--c-mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--c-dim); }
+.cosmos-more { margin: 4px; font-size: 11px; color: var(--c-dim); }
+.cosmos-root input.cosmos-todo-in { width: 100%; height: 34px; margin-top: 8px; padding: 0 12px; box-sizing: border-box; border-radius: 10px; border: 1px solid var(--c-line); background: rgba(10,12,24,.6); color: #fff; font-size: 12.5px; box-shadow: none; }
+.cosmos-root input.cosmos-todo-in:focus { border-color: rgba(167,139,250,.7); }

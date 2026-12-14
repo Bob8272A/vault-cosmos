@@ -1,0 +1,9 @@
+{
+  "id": "vault-cosmos",
+  "name": "Cosmos",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "A greeting dashboard, a galaxy view of your notes, a grow timeline and a brain morph.",
+  "author": "Cosmos",
+  "isDesktopOnly": true
+}
